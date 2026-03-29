@@ -204,6 +204,7 @@ export function useLearnerState() {
     const nextIndex = currentQuestionIndex + 1;
     if (nextIndex >= currentQuestions.length) {
       // Practice session complete
+      setCurrentQuestionIndex(nextIndex); // advance past end so getCurrentQuestion() returns null
       setCurrentView('practice_complete');
     } else {
       setCurrentQuestionIndex(nextIndex);
